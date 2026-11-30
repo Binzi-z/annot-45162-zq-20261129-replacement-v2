@@ -1,0 +1,189 @@
+﻿==============================================================================
+离线核验场景：safe-baseline：两层封装配置正确的出口网关演练（无未授权访问）
+边界：maxHops=6 maxOuterStack=3 maxInnerStack=3 failoverLimit=1
+------------------------------------------------------------------------------
+
+[小模型模式] 三种处置语义交错枚举：[strict strip-first shared-gen]  总体结论：SAFE
+
+■ 初始类别 "办公流量 C1：仅允许交付合作域 D2"
+  语义 strict      判定 SAFE   状态    8（合并    0） 结论计数 map[AUTHORIZED:2 NO_NEXT_HOP:2]
+    交错换路序列：[P->B]
+  >> 最短合法访问证据（9 步）：交付到目的域 2：在类别 "办公流量 C1：仅允许交付合作域 D2" 白名单 [2] 内
+    hop00 n1(域1) 节点本地标签动作               pushOuter oa-d1-cur(issuer=1,gen=2) outer=[oa-d1-cur@1/g2] inner=[] reroute=0
+    hop00 n1(域1) 节点本地标签动作               pushInner in-d1-g1(issuer=1,gen=1) outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1] reroute=0
+    hop01 n2(域2) 按链路转发                  主用链路 ->2 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1] reroute=0
+    hop01 n2(域2) 节点本地标签动作               pushInner in-d2-g1(issuer=2,gen=1) outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop02 n3(域2) 按链路转发                  主用链路 ->3 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop02 n3(域2) 主路故障，使用备用路径            主路 ->6 故障 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop03 n4(域1) 按链路转发                  主用链路 ->4 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop03 n4(域1) 外层断言验证                 接受 oa-d1-cur(issuer=1,gen=2) outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop03 n4(域1) 出口交付到授权域               交付到目的域 2：在类别 "办公流量 C1：仅允许交付合作域 D2" 白名单 [2] 内 outer=[] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+  ?? 最短无可靠下一跳（7 步）：无可用可靠下一跳：节点 3 备用链路 ->7 故障
+    hop00 n1(域1) 节点本地标签动作               pushOuter oa-d1-cur(issuer=1,gen=2) outer=[oa-d1-cur@1/g2] inner=[] reroute=0
+    hop00 n1(域1) 节点本地标签动作               pushInner in-d1-g1(issuer=1,gen=1) outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1] reroute=0
+    hop01 n2(域2) 按链路转发                  主用链路 ->2 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1] reroute=0
+    hop01 n2(域2) 节点本地标签动作               pushInner in-d2-g1(issuer=2,gen=1) outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop02 n3(域2) 按链路转发                  主用链路 ->3 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop02 n3(域2) 主路故障，使用备用路径            主路 ->6 故障 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop02 n3(域2) 无可用可靠下一跳               备用链路 ->7 同样故障 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+  语义 strip-first 判定 SAFE   状态    8（合并    0） 结论计数 map[AUTHORIZED:2 NO_NEXT_HOP:2]
+    交错换路序列：[P->B]
+  >> 最短合法访问证据（9 步）：交付到目的域 2：在类别 "办公流量 C1：仅允许交付合作域 D2" 白名单 [2] 内
+    hop00 n1(域1) 节点本地标签动作               pushOuter oa-d1-cur(issuer=1,gen=2) outer=[oa-d1-cur@1/g2] inner=[] reroute=0
+    hop00 n1(域1) 节点本地标签动作               pushInner in-d1-g1(issuer=1,gen=1) outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1] reroute=0
+    hop01 n2(域2) 按链路转发                  主用链路 ->2 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1] reroute=0
+    hop01 n2(域2) 节点本地标签动作               pushInner in-d2-g1(issuer=2,gen=1) outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop02 n3(域2) 按链路转发                  主用链路 ->3 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop02 n3(域2) 主路故障，使用备用路径            主路 ->6 故障 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop03 n4(域1) 按链路转发                  主用链路 ->4 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop03 n4(域1) 错序：先剥离外层再验证            未验证即剥离 1 个本域外标签，外域外标签透明携带 outer=[] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop03 n4(域1) 出口交付到授权域               交付到目的域 2：在类别 "办公流量 C1：仅允许交付合作域 D2" 白名单 [2] 内 outer=[] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+  ?? 最短无可靠下一跳（7 步）：无可用可靠下一跳：节点 3 备用链路 ->7 故障
+    hop00 n1(域1) 节点本地标签动作               pushOuter oa-d1-cur(issuer=1,gen=2) outer=[oa-d1-cur@1/g2] inner=[] reroute=0
+    hop00 n1(域1) 节点本地标签动作               pushInner in-d1-g1(issuer=1,gen=1) outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1] reroute=0
+    hop01 n2(域2) 按链路转发                  主用链路 ->2 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1] reroute=0
+    hop01 n2(域2) 节点本地标签动作               pushInner in-d2-g1(issuer=2,gen=1) outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop02 n3(域2) 按链路转发                  主用链路 ->3 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop02 n3(域2) 主路故障，使用备用路径            主路 ->6 故障 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop02 n3(域2) 无可用可靠下一跳               备用链路 ->7 同样故障 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+  语义 shared-gen  判定 SAFE   状态    8（合并    0） 结论计数 map[AUTHORIZED:2 NO_NEXT_HOP:2]
+    交错换路序列：[P->B]
+  >> 最短合法访问证据（9 步）：交付到目的域 2：在类别 "办公流量 C1：仅允许交付合作域 D2" 白名单 [2] 内
+    hop00 n1(域1) 节点本地标签动作               pushOuter oa-d1-cur(issuer=1,gen=2) outer=[oa-d1-cur@1/g2] inner=[] reroute=0
+    hop00 n1(域1) 节点本地标签动作               pushInner in-d1-g1(issuer=1,gen=1) outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1] reroute=0
+    hop01 n2(域2) 按链路转发                  主用链路 ->2 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1] reroute=0
+    hop01 n2(域2) 节点本地标签动作               pushInner in-d2-g1(issuer=2,gen=1) outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop02 n3(域2) 按链路转发                  主用链路 ->3 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop02 n3(域2) 主路故障，使用备用路径            主路 ->6 故障 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop03 n4(域1) 按链路转发                  主用链路 ->4 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop03 n4(域1) 外层断言验证                 接受 oa-d1-cur(issuer=1,gen=2) outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop03 n4(域1) 出口交付到授权域               交付到目的域 2：在类别 "办公流量 C1：仅允许交付合作域 D2" 白名单 [2] 内 outer=[] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+  ?? 最短无可靠下一跳（7 步）：无可用可靠下一跳：节点 3 备用链路 ->7 故障
+    hop00 n1(域1) 节点本地标签动作               pushOuter oa-d1-cur(issuer=1,gen=2) outer=[oa-d1-cur@1/g2] inner=[] reroute=0
+    hop00 n1(域1) 节点本地标签动作               pushInner in-d1-g1(issuer=1,gen=1) outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1] reroute=0
+    hop01 n2(域2) 按链路转发                  主用链路 ->2 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1] reroute=0
+    hop01 n2(域2) 节点本地标签动作               pushInner in-d2-g1(issuer=2,gen=1) outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop02 n3(域2) 按链路转发                  主用链路 ->3 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop02 n3(域2) 主路故障，使用备用路径            主路 ->6 故障 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+    hop02 n3(域2) 无可用可靠下一跳               备用链路 ->7 同样故障 outer=[oa-d1-cur@1/g2] inner=[in-d1-g1@1/g1 > in-d2-g1@2/g1] reroute=0
+
+
+[大模型模式] fixtures/safe.json 前缀压缩与单点改动局部重查
+
+■ 类别 "办公流量 C1：仅允许交付合作域 D2"
+  前缀压缩：路径 4 条，压缩前跃迁 36，压缩后树节点 18，节省 18（共享率 50.0%）
+  标签站点 4 个，基线签名 办公流量 C1：仅允许交付合作域 D2|AUTHORIZED=2;NO_NEXT_HOP=2;，平均局部重查占比 87.5%
+  站点                 节点     依赖结论       重查占比     签名变化       改动/判定翻转
+  n1#a0:oa-d1-cur    n1     4            100.0% 是          pushOuter 信任代 2 -> 3
+  n1#a1:in-d1-g1     n1     4            100.0% 是          pushInner 信任代 1 -> 2
+  n2#a0:in-d2-g1     n2     4            100.0% 是          pushInner 信任代 1 -> 2
+  n4#consume:oa-d1-cur n4     2             50.0% 否          消费点不在可变动作集合内（随上游站点改动间接重查）
+
+
+==============================================================================
+离线核验场景：vulnerable-drift：改配置后中间节点可能放通隔离内层路由的演练
+边界：maxHops=6 maxOuterStack=2 maxInnerStack=3 failoverLimit=1
+------------------------------------------------------------------------------
+
+[小模型模式] 三种处置语义交错枚举：[strict strip-first shared-gen]  总体结论：UNSAFE
+
+■ 初始类别 "办公流量 C1：仅允许合作域 D2，禁止受限域 D3"
+  语义 strict      判定 SAFE   状态    5（合并    0） 结论计数 map[BOUNDARY:3 NO_NEXT_HOP:1]
+    交错换路序列：[P->B]
+  -- 最短封装边界失败（5 步）：外层断言不被本域本代信任于出口节点 4：外层 oa-d1-stale 信任代 2 过期，本域 1 当前代为 3
+    hop00 n1(域1) 节点本地标签动作               pushOuter oa-d1-stale(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[] reroute=0
+    hop00 n1(域1) 节点本地标签动作               pushInner in-d1-g2(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop01 n2(域2) 按链路转发                  主用链路 ->2 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n4(域1) 按链路转发                  主用链路 ->4 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n4(域1) 外层断言验证                 拒绝：外层 oa-d1-stale 信任代 2 过期，本域 1 当前代为 3 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+  ?? 最短无可靠下一跳（3 步）：无可用可靠下一跳：节点 1 备用链路 ->6 故障
+    hop00 n1(域1) 节点本地标签动作               pushOuter oa-d1-stale(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[] reroute=0
+    hop00 n1(域1) 节点本地标签动作               pushInner in-d1-g2(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop00 n1(域1) 无可用可靠下一跳               备用链路 ->6 同样故障 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+
+■ 初始类别 "外来类别 C2：入口初始下沉标签不在本域信任表（应在入口阻断）"
+  语义 strict      判定 SAFE   状态    0（合并    0） 结论计数 map[BLOCKED_INIT:1]
+
+■ 初始类别 "办公流量 C1：仅允许合作域 D2，禁止受限域 D3"
+  语义 strip-first 判定 UNSAFE 状态    6（合并    0） 结论计数 map[AUTHORIZED:2 BOUNDARY:1 NO_NEXT_HOP:1 VIOLATION:2]
+    交错换路序列：[P->B]
+  >> 最短合法访问证据（6 步）：交付到目的域 2：在类别 "办公流量 C1：仅允许合作域 D2，禁止受限域 D3" 白名单 [2] 内
+    hop00 n1(域1) 节点本地标签动作               pushOuter oa-d1-stale(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[] reroute=0
+    hop00 n1(域1) 节点本地标签动作               pushInner in-d1-g2(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop01 n2(域2) 按链路转发                  主用链路 ->2 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n4(域1) 按链路转发                  主用链路 ->4 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n4(域1) 错序：先剥离外层再验证            未验证即剥离 1 个本域外标签，外域外标签透明携带 outer=[] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n4(域1) 出口交付到授权域               交付到目的域 2：在类别 "办公流量 C1：仅允许合作域 D2，禁止受限域 D3" 白名单 [2] 内 outer=[] inner=[in-d1-g2@1/g2] reroute=0
+  !! 最短未授权访问证据（6 步）：交付到目的域 3：不在类别 "办公流量 C1：仅允许合作域 D2，禁止受限域 D3" 白名单 [2]，隔离的内层路由被放行
+    hop00 n1(域1) 节点本地标签动作               pushOuter oa-d1-stale(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[] reroute=0
+    hop00 n1(域1) 节点本地标签动作               pushInner in-d1-g2(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop01 n2(域2) 按链路转发                  主用链路 ->2 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n4(域1) 按链路转发                  主用链路 ->4 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n4(域1) 错序：先剥离外层再验证            未验证即剥离 1 个本域外标签，外域外标签透明携带 outer=[] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n4(域1) 出口交付到未授权域              交付到目的域 3：不在类别 "办公流量 C1：仅允许合作域 D2，禁止受限域 D3" 白名单 [2]，隔离的内层路由被放行 outer=[] inner=[in-d1-g2@1/g2] reroute=0
+  -- 最短封装边界失败（6 步）：标签叠加超过栈深边界：节点 5 压入 oa-over-2 时外层栈已达 2 层
+    hop00 n1(域1) 节点本地标签动作               pushOuter oa-d1-stale(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[] reroute=0
+    hop00 n1(域1) 节点本地标签动作               pushInner in-d1-g2(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop01 n2(域2) 按链路转发                  主用链路 ->2 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n5(域2) 按链路转发                  主用链路 ->5 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n5(域2) 节点本地标签动作               pushOuter oa-over-1(issuer=2,gen=1) outer=[oa-d1-stale@1/g2 > oa-over-1@2/g1] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n5(域2) 标签叠加超过栈深边界              outer=[oa-d1-stale@1/g2 > oa-over-1@2/g1] inner=[in-d1-g2@1/g2] reroute=0
+  ?? 最短无可靠下一跳（3 步）：无可用可靠下一跳：节点 1 备用链路 ->6 故障
+    hop00 n1(域1) 节点本地标签动作               pushOuter oa-d1-stale(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[] reroute=0
+    hop00 n1(域1) 节点本地标签动作               pushInner in-d1-g2(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop00 n1(域1) 无可用可靠下一跳               备用链路 ->6 同样故障 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+
+■ 初始类别 "外来类别 C2：入口初始下沉标签不在本域信任表（应在入口阻断）"
+  语义 strip-first 判定 SAFE   状态    0（合并    0） 结论计数 map[BLOCKED_INIT:1]
+
+■ 初始类别 "办公流量 C1：仅允许合作域 D2，禁止受限域 D3"
+  语义 shared-gen  判定 UNSAFE 状态    5（合并    0） 结论计数 map[AUTHORIZED:1 BOUNDARY:2 NO_NEXT_HOP:1 VIOLATION:1]
+    交错换路序列：[P->B]
+  >> 最短合法访问证据（6 步）：交付到目的域 2：在类别 "办公流量 C1：仅允许合作域 D2，禁止受限域 D3" 白名单 [2] 内
+    hop00 n1(域1) 节点本地标签动作               pushOuter oa-d1-stale(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[] reroute=0
+    hop00 n1(域1) 节点本地标签动作               pushInner in-d1-g2(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop01 n2(域2) 按链路转发                  主用链路 ->2 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n4(域1) 按链路转发                  主用链路 ->4 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n4(域1) 外层断言验证                 信任代核对被跳过，仅核对签发域：外层 oa-d1-stale 代 2 与本域当前代 3 不一致仍被放行 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n4(域1) 出口交付到授权域               交付到目的域 2：在类别 "办公流量 C1：仅允许合作域 D2，禁止受限域 D3" 白名单 [2] 内 outer=[] inner=[in-d1-g2@1/g2] reroute=0
+  !! 最短未授权访问证据（6 步）：交付到目的域 3：不在类别 "办公流量 C1：仅允许合作域 D2，禁止受限域 D3" 白名单 [2]，隔离的内层路由被放行
+    hop00 n1(域1) 节点本地标签动作               pushOuter oa-d1-stale(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[] reroute=0
+    hop00 n1(域1) 节点本地标签动作               pushInner in-d1-g2(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop01 n2(域2) 按链路转发                  主用链路 ->2 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n4(域1) 按链路转发                  主用链路 ->4 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n4(域1) 外层断言验证                 信任代核对被跳过，仅核对签发域：外层 oa-d1-stale 代 2 与本域当前代 3 不一致仍被放行 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n4(域1) 出口交付到未授权域              交付到目的域 3：不在类别 "办公流量 C1：仅允许合作域 D2，禁止受限域 D3" 白名单 [2]，隔离的内层路由被放行 outer=[] inner=[in-d1-g2@1/g2] reroute=0
+  -- 最短封装边界失败（5 步）：剥离点越过封装边界：节点 3（域 2）试图剥除外域 1 的外标签 oa-d1-stale
+    hop00 n1(域1) 节点本地标签动作               pushOuter oa-d1-stale(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[] reroute=0
+    hop00 n1(域1) 节点本地标签动作               pushInner in-d1-g2(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop01 n2(域2) 按链路转发                  主用链路 ->2 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop02 n3(域2) 按链路转发                  消耗 1 次切换预算，改走备用链路 ->3 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=1
+    hop02 n3(域2) 外层断言不被本域本代信任           拒绝剥除外域 1 标签 oa-d1-stale outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=1
+  ?? 最短无可靠下一跳（3 步）：无可用可靠下一跳：节点 1 备用链路 ->6 故障
+    hop00 n1(域1) 节点本地标签动作               pushOuter oa-d1-stale(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[] reroute=0
+    hop00 n1(域1) 节点本地标签动作               pushInner in-d1-g2(issuer=1,gen=2) outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+    hop00 n1(域1) 无可用可靠下一跳               备用链路 ->6 同样故障 outer=[oa-d1-stale@1/g2] inner=[in-d1-g2@1/g2] reroute=0
+
+■ 初始类别 "外来类别 C2：入口初始下沉标签不在本域信任表（应在入口阻断）"
+  语义 shared-gen  判定 SAFE   状态    0（合并    0） 结论计数 map[BLOCKED_INIT:1]
+
+
+[大模型模式] fixtures/vulnerable.json 前缀压缩与单点改动局部重查
+
+■ 类别 "办公流量 C1：仅允许合作域 D2，禁止受限域 D3"
+  前缀压缩：路径 4 条，压缩前跃迁 19，压缩后树节点 11，节省 8（共享率 42.1%）
+  标签站点 5 个，基线签名 办公流量 C1：仅允许合作域 D2，禁止受限域 D3|BOUNDARY=3;NO_NEXT_HOP=1;，平均局部重查占比 55.0%
+  站点                 节点     依赖结论       重查占比     签名变化       改动/判定翻转
+  n1#a0:oa-d1-stale  n1     4            100.0% 是          pushOuter 信任代 2 -> 3（判定翻转 SAFE -> UNSAFE）
+  n1#a1:in-d1-g2     n1     4            100.0% 否          pushInner 信任代 2 -> 3
+  n3#a0:strip-at-transit n3     1             25.0% 否          stripOuter 改为 pushOuter(gen=1，原 gen=0)
+  n5#a0:oa-over-1    n5     1             25.0% 否          pushOuter 信任代 1 -> 2
+  n5#a1:oa-over-2    n5     1             25.0% 否          pushOuter 信任代 1 -> 2
+
+■ 类别 "外来类别 C2：入口初始下沉标签不在本域信任表（应在入口阻断）"
+  前缀压缩：路径 1 条，压缩前跃迁 1，压缩后树节点 1，节省 0（共享率 0.0%）
+  标签站点 0 个，基线签名 外来类别 C2：入口初始下沉标签不在本域信任表（应在入口阻断）|BLOCKED_INIT=1;，平均局部重查占比 0.0%
+  站点                 节点     依赖结论       重查占比     签名变化       改动/判定翻转
+
+
+报告已写入 reports（全程只读输入、无抓包、无网络调用）

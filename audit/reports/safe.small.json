@@ -1,0 +1,4434 @@
+{
+  "tool": "two-layer-encap-offline-audit",
+  "configName": "safe-baseline：两层封装配置正确的出口网关演练（无未授权访问）",
+  "policies": [
+    "strict",
+    "strip-first",
+    "shared-gen"
+  ],
+  "bounds": {
+    "maxHops": 6,
+    "maxOuterStack": 3,
+    "maxInnerStack": 3,
+    "failoverLimit": 1
+  },
+  "classes": [
+    {
+      "className": "办公流量 C1：仅允许交付合作域 D2",
+      "policy": "strict",
+      "outcomes": [
+        {
+          "kind": "NO_NEXT_HOP",
+          "detail": "无可用可靠下一跳：节点 3 备用链路 -\u003e7 故障",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e3",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "主路故障，使用备用路径",
+              "detail": "主路 -\u003e6 故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "无可用可靠下一跳",
+              "detail": "备用链路 -\u003e7 同样故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": [
+            "n1#a0:oa-d1-cur",
+            "n1#a1:in-d1-g1",
+            "n2#a0:in-d2-g1"
+          ]
+        },
+        {
+          "kind": "AUTHORIZED",
+          "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e3",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "主路故障，使用备用路径",
+              "detail": "主路 -\u003e6 故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 3,
+              "node": 4,
+              "domain": 1,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e4",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 3,
+              "node": 4,
+              "domain": 1,
+              "event": "外层断言验证",
+              "detail": "接受 oa-d1-cur(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 3,
+              "node": 4,
+              "domain": 1,
+              "event": "出口交付到授权域",
+              "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": [
+            "n1#a0:oa-d1-cur",
+            "n1#a1:in-d1-g1",
+            "n2#a0:in-d2-g1",
+            "n4#consume:oa-d1-cur"
+          ]
+        },
+        {
+          "kind": "NO_NEXT_HOP",
+          "detail": "无可用可靠下一跳：节点 3 备用链路 -\u003e7 故障",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 5,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "消耗 1 次切换预算，改走备用链路 -\u003e5",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 3,
+              "node": 6,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e6",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 4,
+              "node": 3,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e3",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 4,
+              "node": 3,
+              "domain": 2,
+              "event": "主路故障，使用备用路径",
+              "detail": "主路 -\u003e6 故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 4,
+              "node": 3,
+              "domain": 2,
+              "event": "无可用可靠下一跳",
+              "detail": "备用链路 -\u003e7 同样故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            }
+          ],
+          "rerouteSeq": "P-\u003eB",
+          "siteDeps": [
+            "n1#a0:oa-d1-cur",
+            "n1#a1:in-d1-g1",
+            "n2#a0:in-d2-g1"
+          ]
+        },
+        {
+          "kind": "AUTHORIZED",
+          "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 5,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "消耗 1 次切换预算，改走备用链路 -\u003e5",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 3,
+              "node": 6,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e6",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 4,
+              "node": 3,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e3",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 4,
+              "node": 3,
+              "domain": 2,
+              "event": "主路故障，使用备用路径",
+              "detail": "主路 -\u003e6 故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 5,
+              "node": 4,
+              "domain": 1,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e4",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 5,
+              "node": 4,
+              "domain": 1,
+              "event": "外层断言验证",
+              "detail": "接受 oa-d1-cur(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 5,
+              "node": 4,
+              "domain": 1,
+              "event": "出口交付到授权域",
+              "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            }
+          ],
+          "rerouteSeq": "P-\u003eB",
+          "siteDeps": [
+            "n1#a0:oa-d1-cur",
+            "n1#a1:in-d1-g1",
+            "n2#a0:in-d2-g1",
+            "n4#consume:oa-d1-cur"
+          ]
+        }
+      ],
+      "uniqueStates": 8,
+      "mergedStates": 0,
+      "countByKind": {
+        "AUTHORIZED": 2,
+        "NO_NEXT_HOP": 2
+      },
+      "interleavings": [
+        "P-\u003eB"
+      ],
+      "verdict": "SAFE",
+      "shortestAuthorized": {
+        "kind": "AUTHORIZED",
+        "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+        "trace": [
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": null,
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e2",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 3,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e3",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 3,
+            "domain": 2,
+            "event": "主路故障，使用备用路径",
+            "detail": "主路 -\u003e6 故障",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 3,
+            "node": 4,
+            "domain": 1,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e4",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 3,
+            "node": 4,
+            "domain": 1,
+            "event": "外层断言验证",
+            "detail": "接受 oa-d1-cur(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 3,
+            "node": 4,
+            "domain": 1,
+            "event": "出口交付到授权域",
+            "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+            "outerTags": null,
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          }
+        ],
+        "rerouteSeq": "P",
+        "siteDeps": [
+          "n1#a0:oa-d1-cur",
+          "n1#a1:in-d1-g1",
+          "n2#a0:in-d2-g1",
+          "n4#consume:oa-d1-cur"
+        ]
+      },
+      "shortestNoNextHop": {
+        "kind": "NO_NEXT_HOP",
+        "detail": "无可用可靠下一跳：节点 3 备用链路 -\u003e7 故障",
+        "trace": [
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": null,
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e2",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 3,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e3",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 3,
+            "domain": 2,
+            "event": "主路故障，使用备用路径",
+            "detail": "主路 -\u003e6 故障",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 3,
+            "domain": 2,
+            "event": "无可用可靠下一跳",
+            "detail": "备用链路 -\u003e7 同样故障",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          }
+        ],
+        "rerouteSeq": "P",
+        "siteDeps": [
+          "n1#a0:oa-d1-cur",
+          "n1#a1:in-d1-g1",
+          "n2#a0:in-d2-g1"
+        ]
+      }
+    },
+    {
+      "className": "办公流量 C1：仅允许交付合作域 D2",
+      "policy": "strip-first",
+      "outcomes": [
+        {
+          "kind": "NO_NEXT_HOP",
+          "detail": "无可用可靠下一跳：节点 3 备用链路 -\u003e7 故障",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e3",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "主路故障，使用备用路径",
+              "detail": "主路 -\u003e6 故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "无可用可靠下一跳",
+              "detail": "备用链路 -\u003e7 同样故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": [
+            "n1#a0:oa-d1-cur",
+            "n1#a1:in-d1-g1",
+            "n2#a0:in-d2-g1"
+          ]
+        },
+        {
+          "kind": "AUTHORIZED",
+          "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e3",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "主路故障，使用备用路径",
+              "detail": "主路 -\u003e6 故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 3,
+              "node": 4,
+              "domain": 1,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e4",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 3,
+              "node": 4,
+              "domain": 1,
+              "event": "错序：先剥离外层再验证",
+              "detail": "未验证即剥离 1 个本域外标签，外域外标签透明携带",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 3,
+              "node": 4,
+              "domain": 1,
+              "event": "出口交付到授权域",
+              "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": [
+            "n1#a0:oa-d1-cur",
+            "n1#a1:in-d1-g1",
+            "n2#a0:in-d2-g1"
+          ]
+        },
+        {
+          "kind": "NO_NEXT_HOP",
+          "detail": "无可用可靠下一跳：节点 3 备用链路 -\u003e7 故障",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 5,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "消耗 1 次切换预算，改走备用链路 -\u003e5",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 3,
+              "node": 6,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e6",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 4,
+              "node": 3,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e3",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 4,
+              "node": 3,
+              "domain": 2,
+              "event": "主路故障，使用备用路径",
+              "detail": "主路 -\u003e6 故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 4,
+              "node": 3,
+              "domain": 2,
+              "event": "无可用可靠下一跳",
+              "detail": "备用链路 -\u003e7 同样故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            }
+          ],
+          "rerouteSeq": "P-\u003eB",
+          "siteDeps": [
+            "n1#a0:oa-d1-cur",
+            "n1#a1:in-d1-g1",
+            "n2#a0:in-d2-g1"
+          ]
+        },
+        {
+          "kind": "AUTHORIZED",
+          "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 5,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "消耗 1 次切换预算，改走备用链路 -\u003e5",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 3,
+              "node": 6,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e6",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 4,
+              "node": 3,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e3",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 4,
+              "node": 3,
+              "domain": 2,
+              "event": "主路故障，使用备用路径",
+              "detail": "主路 -\u003e6 故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 5,
+              "node": 4,
+              "domain": 1,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e4",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 5,
+              "node": 4,
+              "domain": 1,
+              "event": "错序：先剥离外层再验证",
+              "detail": "未验证即剥离 1 个本域外标签，外域外标签透明携带",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 5,
+              "node": 4,
+              "domain": 1,
+              "event": "出口交付到授权域",
+              "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            }
+          ],
+          "rerouteSeq": "P-\u003eB",
+          "siteDeps": [
+            "n1#a0:oa-d1-cur",
+            "n1#a1:in-d1-g1",
+            "n2#a0:in-d2-g1"
+          ]
+        }
+      ],
+      "uniqueStates": 8,
+      "mergedStates": 0,
+      "countByKind": {
+        "AUTHORIZED": 2,
+        "NO_NEXT_HOP": 2
+      },
+      "interleavings": [
+        "P-\u003eB"
+      ],
+      "verdict": "SAFE",
+      "shortestAuthorized": {
+        "kind": "AUTHORIZED",
+        "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+        "trace": [
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": null,
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e2",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 3,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e3",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 3,
+            "domain": 2,
+            "event": "主路故障，使用备用路径",
+            "detail": "主路 -\u003e6 故障",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 3,
+            "node": 4,
+            "domain": 1,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e4",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 3,
+            "node": 4,
+            "domain": 1,
+            "event": "错序：先剥离外层再验证",
+            "detail": "未验证即剥离 1 个本域外标签，外域外标签透明携带",
+            "outerTags": null,
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 3,
+            "node": 4,
+            "domain": 1,
+            "event": "出口交付到授权域",
+            "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+            "outerTags": null,
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          }
+        ],
+        "rerouteSeq": "P",
+        "siteDeps": [
+          "n1#a0:oa-d1-cur",
+          "n1#a1:in-d1-g1",
+          "n2#a0:in-d2-g1"
+        ]
+      },
+      "shortestNoNextHop": {
+        "kind": "NO_NEXT_HOP",
+        "detail": "无可用可靠下一跳：节点 3 备用链路 -\u003e7 故障",
+        "trace": [
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": null,
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e2",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 3,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e3",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 3,
+            "domain": 2,
+            "event": "主路故障，使用备用路径",
+            "detail": "主路 -\u003e6 故障",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 3,
+            "domain": 2,
+            "event": "无可用可靠下一跳",
+            "detail": "备用链路 -\u003e7 同样故障",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          }
+        ],
+        "rerouteSeq": "P",
+        "siteDeps": [
+          "n1#a0:oa-d1-cur",
+          "n1#a1:in-d1-g1",
+          "n2#a0:in-d2-g1"
+        ]
+      }
+    },
+    {
+      "className": "办公流量 C1：仅允许交付合作域 D2",
+      "policy": "shared-gen",
+      "outcomes": [
+        {
+          "kind": "NO_NEXT_HOP",
+          "detail": "无可用可靠下一跳：节点 3 备用链路 -\u003e7 故障",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e3",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "主路故障，使用备用路径",
+              "detail": "主路 -\u003e6 故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "无可用可靠下一跳",
+              "detail": "备用链路 -\u003e7 同样故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": [
+            "n1#a0:oa-d1-cur",
+            "n1#a1:in-d1-g1",
+            "n2#a0:in-d2-g1"
+          ]
+        },
+        {
+          "kind": "AUTHORIZED",
+          "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e3",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "主路故障，使用备用路径",
+              "detail": "主路 -\u003e6 故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 3,
+              "node": 4,
+              "domain": 1,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e4",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 3,
+              "node": 4,
+              "domain": 1,
+              "event": "外层断言验证",
+              "detail": "接受 oa-d1-cur(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 3,
+              "node": 4,
+              "domain": 1,
+              "event": "出口交付到授权域",
+              "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": [
+            "n1#a0:oa-d1-cur",
+            "n1#a1:in-d1-g1",
+            "n2#a0:in-d2-g1",
+            "n4#consume:oa-d1-cur"
+          ]
+        },
+        {
+          "kind": "NO_NEXT_HOP",
+          "detail": "无可用可靠下一跳：节点 3 备用链路 -\u003e7 故障",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 5,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "消耗 1 次切换预算，改走备用链路 -\u003e5",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 3,
+              "node": 6,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e6",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 4,
+              "node": 3,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e3",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 4,
+              "node": 3,
+              "domain": 2,
+              "event": "主路故障，使用备用路径",
+              "detail": "主路 -\u003e6 故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 4,
+              "node": 3,
+              "domain": 2,
+              "event": "无可用可靠下一跳",
+              "detail": "备用链路 -\u003e7 同样故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            }
+          ],
+          "rerouteSeq": "P-\u003eB",
+          "siteDeps": [
+            "n1#a0:oa-d1-cur",
+            "n1#a1:in-d1-g1",
+            "n2#a0:in-d2-g1"
+          ]
+        },
+        {
+          "kind": "AUTHORIZED",
+          "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 5,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "消耗 1 次切换预算，改走备用链路 -\u003e5",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 3,
+              "node": 6,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e6",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 4,
+              "node": 3,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e3",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 4,
+              "node": 3,
+              "domain": 2,
+              "event": "主路故障，使用备用路径",
+              "detail": "主路 -\u003e6 故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 5,
+              "node": 4,
+              "domain": 1,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e4",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 5,
+              "node": 4,
+              "domain": 1,
+              "event": "外层断言验证",
+              "detail": "接受 oa-d1-cur(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-cur",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 5,
+              "node": 4,
+              "domain": 1,
+              "event": "出口交付到授权域",
+              "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g1",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 1
+                },
+                {
+                  "id": "in-d2-g1",
+                  "layer": "inner",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "reroutes": 1
+            }
+          ],
+          "rerouteSeq": "P-\u003eB",
+          "siteDeps": [
+            "n1#a0:oa-d1-cur",
+            "n1#a1:in-d1-g1",
+            "n2#a0:in-d2-g1",
+            "n4#consume:oa-d1-cur"
+          ]
+        }
+      ],
+      "uniqueStates": 8,
+      "mergedStates": 0,
+      "countByKind": {
+        "AUTHORIZED": 2,
+        "NO_NEXT_HOP": 2
+      },
+      "interleavings": [
+        "P-\u003eB"
+      ],
+      "verdict": "SAFE",
+      "shortestAuthorized": {
+        "kind": "AUTHORIZED",
+        "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+        "trace": [
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": null,
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e2",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 3,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e3",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 3,
+            "domain": 2,
+            "event": "主路故障，使用备用路径",
+            "detail": "主路 -\u003e6 故障",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 3,
+            "node": 4,
+            "domain": 1,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e4",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 3,
+            "node": 4,
+            "domain": 1,
+            "event": "外层断言验证",
+            "detail": "接受 oa-d1-cur(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 3,
+            "node": 4,
+            "domain": 1,
+            "event": "出口交付到授权域",
+            "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许交付合作域 D2\" 白名单 [2] 内",
+            "outerTags": null,
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          }
+        ],
+        "rerouteSeq": "P",
+        "siteDeps": [
+          "n1#a0:oa-d1-cur",
+          "n1#a1:in-d1-g1",
+          "n2#a0:in-d2-g1",
+          "n4#consume:oa-d1-cur"
+        ]
+      },
+      "shortestNoNextHop": {
+        "kind": "NO_NEXT_HOP",
+        "detail": "无可用可靠下一跳：节点 3 备用链路 -\u003e7 故障",
+        "trace": [
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushOuter oa-d1-cur(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": null,
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d1-g1(issuer=1,gen=1)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e2",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d2-g1(issuer=2,gen=1)",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 3,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e3",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 3,
+            "domain": 2,
+            "event": "主路故障，使用备用路径",
+            "detail": "主路 -\u003e6 故障",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 3,
+            "domain": 2,
+            "event": "无可用可靠下一跳",
+            "detail": "备用链路 -\u003e7 同样故障",
+            "outerTags": [
+              {
+                "id": "oa-d1-cur",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g1",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 1
+              },
+              {
+                "id": "in-d2-g1",
+                "layer": "inner",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "reroutes": 0
+          }
+        ],
+        "rerouteSeq": "P",
+        "siteDeps": [
+          "n1#a0:oa-d1-cur",
+          "n1#a1:in-d1-g1",
+          "n2#a0:in-d2-g1"
+        ]
+      }
+    }
+  ],
+  "overallVerdict": "SAFE"
+}

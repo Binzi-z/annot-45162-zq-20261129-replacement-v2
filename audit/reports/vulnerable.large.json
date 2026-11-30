@@ -1,0 +1,81 @@
+[
+  {
+    "className": "办公流量 C1：仅允许合作域 D2，禁止受限域 D3",
+    "trie": {
+      "pathCount": 4,
+      "rawTransitions": 19,
+      "compressedNodes": 11,
+      "savedTransitions": 8,
+      "prefixSharingRate": 0.42105263157894735
+    },
+    "uniqueStates": 5,
+    "mergedStates": 0,
+    "totalLabelSites": 5,
+    "baselineSignature": "办公流量 C1：仅允许合作域 D2，禁止受限域 D3|BOUNDARY=3;NO_NEXT_HOP=1;",
+    "mutations": [
+      {
+        "site": "n1#a0:oa-d1-stale",
+        "node": 1,
+        "change": "pushOuter 信任代 2 -\u003e 3",
+        "dependentOutcomes": 4,
+        "recheckFraction": 1,
+        "signatureChanged": true,
+        "verdictFlip": "SAFE -\u003e UNSAFE",
+        "newSignature": "办公流量 C1：仅允许合作域 D2，禁止受限域 D3|AUTHORIZED=1;BOUNDARY=2;NO_NEXT_HOP=1;VIOLATION=1;"
+      },
+      {
+        "site": "n1#a1:in-d1-g2",
+        "node": 1,
+        "change": "pushInner 信任代 2 -\u003e 3",
+        "dependentOutcomes": 4,
+        "recheckFraction": 1,
+        "signatureChanged": false,
+        "newSignature": "办公流量 C1：仅允许合作域 D2，禁止受限域 D3|BOUNDARY=3;NO_NEXT_HOP=1;"
+      },
+      {
+        "site": "n3#a0:strip-at-transit",
+        "node": 3,
+        "change": "stripOuter 改为 pushOuter(gen=1，原 gen=0)",
+        "dependentOutcomes": 1,
+        "recheckFraction": 0.25,
+        "signatureChanged": false,
+        "newSignature": "办公流量 C1：仅允许合作域 D2，禁止受限域 D3|BOUNDARY=3;NO_NEXT_HOP=1;"
+      },
+      {
+        "site": "n5#a0:oa-over-1",
+        "node": 5,
+        "change": "pushOuter 信任代 1 -\u003e 2",
+        "dependentOutcomes": 1,
+        "recheckFraction": 0.25,
+        "signatureChanged": false,
+        "newSignature": "办公流量 C1：仅允许合作域 D2，禁止受限域 D3|BOUNDARY=3;NO_NEXT_HOP=1;"
+      },
+      {
+        "site": "n5#a1:oa-over-2",
+        "node": 5,
+        "change": "pushOuter 信任代 1 -\u003e 2",
+        "dependentOutcomes": 1,
+        "recheckFraction": 0.25,
+        "signatureChanged": false,
+        "newSignature": "办公流量 C1：仅允许合作域 D2，禁止受限域 D3|BOUNDARY=3;NO_NEXT_HOP=1;"
+      }
+    ],
+    "avgRecheckFraction": 0.55
+  },
+  {
+    "className": "外来类别 C2：入口初始下沉标签不在本域信任表（应在入口阻断）",
+    "trie": {
+      "pathCount": 1,
+      "rawTransitions": 1,
+      "compressedNodes": 1,
+      "savedTransitions": 0,
+      "prefixSharingRate": 0
+    },
+    "uniqueStates": 0,
+    "mergedStates": 0,
+    "totalLabelSites": 0,
+    "baselineSignature": "外来类别 C2：入口初始下沉标签不在本域信任表（应在入口阻断）|BLOCKED_INIT=1;",
+    "mutations": [],
+    "avgRecheckFraction": 0
+  }
+]

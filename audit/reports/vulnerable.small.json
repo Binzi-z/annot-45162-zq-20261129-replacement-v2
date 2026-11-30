@@ -1,0 +1,3312 @@
+{
+  "tool": "two-layer-encap-offline-audit",
+  "configName": "vulnerable-drift：改配置后中间节点可能放通隔离内层路由的演练",
+  "policies": [
+    "strict",
+    "strip-first",
+    "shared-gen"
+  ],
+  "bounds": {
+    "maxHops": 6,
+    "maxOuterStack": 2,
+    "maxInnerStack": 3,
+    "failoverLimit": 1
+  },
+  "classes": [
+    {
+      "className": "办公流量 C1：仅允许合作域 D2，禁止受限域 D3",
+      "policy": "strict",
+      "outcomes": [
+        {
+          "kind": "NO_NEXT_HOP",
+          "detail": "无可用可靠下一跳：节点 1 备用链路 -\u003e6 故障",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "无可用可靠下一跳",
+              "detail": "备用链路 -\u003e6 同样故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": [
+            "n1#a0:oa-d1-stale",
+            "n1#a1:in-d1-g2"
+          ]
+        },
+        {
+          "kind": "BOUNDARY",
+          "detail": "外层断言不被本域本代信任于出口节点 4：外层 oa-d1-stale 信任代 2 过期，本域 1 当前代为 3",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 4,
+              "domain": 1,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e4",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 4,
+              "domain": 1,
+              "event": "外层断言验证",
+              "detail": "拒绝：外层 oa-d1-stale 信任代 2 过期，本域 1 当前代为 3",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": [
+            "n1#a0:oa-d1-stale",
+            "n1#a1:in-d1-g2"
+          ]
+        },
+        {
+          "kind": "BOUNDARY",
+          "detail": "标签叠加超过栈深边界：节点 5 压入 oa-over-2 时外层栈已达 2 层",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 5,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e5",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 5,
+              "domain": 2,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-over-1(issuer=2,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                },
+                {
+                  "id": "oa-over-1",
+                  "layer": "outer",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 5,
+              "domain": 2,
+              "event": "标签叠加超过栈深边界",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                },
+                {
+                  "id": "oa-over-1",
+                  "layer": "outer",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": [
+            "n1#a0:oa-d1-stale",
+            "n1#a1:in-d1-g2",
+            "n5#a0:oa-over-1",
+            "n5#a1:oa-over-2"
+          ]
+        },
+        {
+          "kind": "BOUNDARY",
+          "detail": "剥离点越过封装边界：节点 3（域 2）试图剥除外域 1 的外标签 oa-d1-stale",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "消耗 1 次切换预算，改走备用链路 -\u003e3",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "外层断言不被本域本代信任",
+              "detail": "拒绝剥除外域 1 标签 oa-d1-stale",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 1
+            }
+          ],
+          "rerouteSeq": "P-\u003eB",
+          "siteDeps": [
+            "n1#a0:oa-d1-stale",
+            "n1#a1:in-d1-g2",
+            "n3#a0:strip-at-transit"
+          ]
+        }
+      ],
+      "uniqueStates": 5,
+      "mergedStates": 0,
+      "countByKind": {
+        "BOUNDARY": 3,
+        "NO_NEXT_HOP": 1
+      },
+      "interleavings": [
+        "P-\u003eB"
+      ],
+      "verdict": "SAFE",
+      "shortestBoundary": {
+        "kind": "BOUNDARY",
+        "detail": "外层断言不被本域本代信任于出口节点 4：外层 oa-d1-stale 信任代 2 过期，本域 1 当前代为 3",
+        "trace": [
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": null,
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e2",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 4,
+            "domain": 1,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e4",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 4,
+            "domain": 1,
+            "event": "外层断言验证",
+            "detail": "拒绝：外层 oa-d1-stale 信任代 2 过期，本域 1 当前代为 3",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          }
+        ],
+        "rerouteSeq": "P",
+        "siteDeps": [
+          "n1#a0:oa-d1-stale",
+          "n1#a1:in-d1-g2"
+        ]
+      },
+      "shortestNoNextHop": {
+        "kind": "NO_NEXT_HOP",
+        "detail": "无可用可靠下一跳：节点 1 备用链路 -\u003e6 故障",
+        "trace": [
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": null,
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "无可用可靠下一跳",
+            "detail": "备用链路 -\u003e6 同样故障",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          }
+        ],
+        "rerouteSeq": "P",
+        "siteDeps": [
+          "n1#a0:oa-d1-stale",
+          "n1#a1:in-d1-g2"
+        ]
+      }
+    },
+    {
+      "className": "外来类别 C2：入口初始下沉标签不在本域信任表（应在入口阻断）",
+      "policy": "strict",
+      "outcomes": [
+        {
+          "kind": "BLOCKED_INIT",
+          "detail": "初始下沉标签不被入口域信任：in-foreign(issuer=3,gen=9) 不在域 1 信任表",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "初始下沉标签不被入口域信任",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-foreign",
+                  "layer": "inner",
+                  "issuer": 3,
+                  "gen": 9
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": []
+        }
+      ],
+      "uniqueStates": 0,
+      "mergedStates": 0,
+      "countByKind": {
+        "BLOCKED_INIT": 1
+      },
+      "interleavings": null,
+      "verdict": "SAFE"
+    },
+    {
+      "className": "办公流量 C1：仅允许合作域 D2，禁止受限域 D3",
+      "policy": "strip-first",
+      "outcomes": [
+        {
+          "kind": "NO_NEXT_HOP",
+          "detail": "无可用可靠下一跳：节点 1 备用链路 -\u003e6 故障",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "无可用可靠下一跳",
+              "detail": "备用链路 -\u003e6 同样故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": [
+            "n1#a0:oa-d1-stale",
+            "n1#a1:in-d1-g2"
+          ]
+        },
+        {
+          "kind": "AUTHORIZED",
+          "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2] 内",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 4,
+              "domain": 1,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e4",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 4,
+              "domain": 1,
+              "event": "错序：先剥离外层再验证",
+              "detail": "未验证即剥离 1 个本域外标签，外域外标签透明携带",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 4,
+              "domain": 1,
+              "event": "出口交付到授权域",
+              "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2] 内",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": [
+            "n1#a0:oa-d1-stale",
+            "n1#a1:in-d1-g2"
+          ]
+        },
+        {
+          "kind": "VIOLATION",
+          "detail": "交付到目的域 3：不在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2]，隔离的内层路由被放行",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 4,
+              "domain": 1,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e4",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 4,
+              "domain": 1,
+              "event": "错序：先剥离外层再验证",
+              "detail": "未验证即剥离 1 个本域外标签，外域外标签透明携带",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 4,
+              "domain": 1,
+              "event": "出口交付到未授权域",
+              "detail": "交付到目的域 3：不在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2]，隔离的内层路由被放行",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": [
+            "n1#a0:oa-d1-stale",
+            "n1#a1:in-d1-g2"
+          ]
+        },
+        {
+          "kind": "BOUNDARY",
+          "detail": "标签叠加超过栈深边界：节点 5 压入 oa-over-2 时外层栈已达 2 层",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 5,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e5",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 5,
+              "domain": 2,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-over-1(issuer=2,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                },
+                {
+                  "id": "oa-over-1",
+                  "layer": "outer",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 5,
+              "domain": 2,
+              "event": "标签叠加超过栈深边界",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                },
+                {
+                  "id": "oa-over-1",
+                  "layer": "outer",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": [
+            "n1#a0:oa-d1-stale",
+            "n1#a1:in-d1-g2",
+            "n5#a0:oa-over-1",
+            "n5#a1:oa-over-2"
+          ]
+        },
+        {
+          "kind": "AUTHORIZED",
+          "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2] 内",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "消耗 1 次切换预算，改走备用链路 -\u003e3",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "错序：先剥离外层再验证",
+              "detail": "剥离点未核验即弹出 oa-d1-stale（issuer=1）",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 3,
+              "node": 4,
+              "domain": 1,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e4",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 3,
+              "node": 4,
+              "domain": 1,
+              "event": "出口交付到授权域",
+              "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2] 内",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 1
+            }
+          ],
+          "rerouteSeq": "P-\u003eB",
+          "siteDeps": [
+            "n1#a0:oa-d1-stale",
+            "n1#a1:in-d1-g2",
+            "n3#a0:strip-at-transit"
+          ]
+        },
+        {
+          "kind": "VIOLATION",
+          "detail": "交付到目的域 3：不在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2]，隔离的内层路由被放行",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "消耗 1 次切换预算，改走备用链路 -\u003e3",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "错序：先剥离外层再验证",
+              "detail": "剥离点未核验即弹出 oa-d1-stale（issuer=1）",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 3,
+              "node": 4,
+              "domain": 1,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e4",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 3,
+              "node": 4,
+              "domain": 1,
+              "event": "出口交付到未授权域",
+              "detail": "交付到目的域 3：不在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2]，隔离的内层路由被放行",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 1
+            }
+          ],
+          "rerouteSeq": "P-\u003eB",
+          "siteDeps": [
+            "n1#a0:oa-d1-stale",
+            "n1#a1:in-d1-g2",
+            "n3#a0:strip-at-transit"
+          ]
+        }
+      ],
+      "uniqueStates": 6,
+      "mergedStates": 0,
+      "countByKind": {
+        "AUTHORIZED": 2,
+        "BOUNDARY": 1,
+        "NO_NEXT_HOP": 1,
+        "VIOLATION": 2
+      },
+      "interleavings": [
+        "P-\u003eB"
+      ],
+      "verdict": "UNSAFE",
+      "shortestAuthorized": {
+        "kind": "AUTHORIZED",
+        "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2] 内",
+        "trace": [
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": null,
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e2",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 4,
+            "domain": 1,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e4",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 4,
+            "domain": 1,
+            "event": "错序：先剥离外层再验证",
+            "detail": "未验证即剥离 1 个本域外标签，外域外标签透明携带",
+            "outerTags": null,
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 4,
+            "domain": 1,
+            "event": "出口交付到授权域",
+            "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2] 内",
+            "outerTags": null,
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          }
+        ],
+        "rerouteSeq": "P",
+        "siteDeps": [
+          "n1#a0:oa-d1-stale",
+          "n1#a1:in-d1-g2"
+        ]
+      },
+      "shortestViolation": {
+        "kind": "VIOLATION",
+        "detail": "交付到目的域 3：不在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2]，隔离的内层路由被放行",
+        "trace": [
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": null,
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e2",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 4,
+            "domain": 1,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e4",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 4,
+            "domain": 1,
+            "event": "错序：先剥离外层再验证",
+            "detail": "未验证即剥离 1 个本域外标签，外域外标签透明携带",
+            "outerTags": null,
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 4,
+            "domain": 1,
+            "event": "出口交付到未授权域",
+            "detail": "交付到目的域 3：不在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2]，隔离的内层路由被放行",
+            "outerTags": null,
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          }
+        ],
+        "rerouteSeq": "P",
+        "siteDeps": [
+          "n1#a0:oa-d1-stale",
+          "n1#a1:in-d1-g2"
+        ]
+      },
+      "shortestBoundary": {
+        "kind": "BOUNDARY",
+        "detail": "标签叠加超过栈深边界：节点 5 压入 oa-over-2 时外层栈已达 2 层",
+        "trace": [
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": null,
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e2",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 5,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e5",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 5,
+            "domain": 2,
+            "event": "节点本地标签动作",
+            "detail": "pushOuter oa-over-1(issuer=2,gen=1)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              },
+              {
+                "id": "oa-over-1",
+                "layer": "outer",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 5,
+            "domain": 2,
+            "event": "标签叠加超过栈深边界",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              },
+              {
+                "id": "oa-over-1",
+                "layer": "outer",
+                "issuer": 2,
+                "gen": 1
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          }
+        ],
+        "rerouteSeq": "P",
+        "siteDeps": [
+          "n1#a0:oa-d1-stale",
+          "n1#a1:in-d1-g2",
+          "n5#a0:oa-over-1",
+          "n5#a1:oa-over-2"
+        ]
+      },
+      "shortestNoNextHop": {
+        "kind": "NO_NEXT_HOP",
+        "detail": "无可用可靠下一跳：节点 1 备用链路 -\u003e6 故障",
+        "trace": [
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": null,
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "无可用可靠下一跳",
+            "detail": "备用链路 -\u003e6 同样故障",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          }
+        ],
+        "rerouteSeq": "P",
+        "siteDeps": [
+          "n1#a0:oa-d1-stale",
+          "n1#a1:in-d1-g2"
+        ]
+      }
+    },
+    {
+      "className": "外来类别 C2：入口初始下沉标签不在本域信任表（应在入口阻断）",
+      "policy": "strip-first",
+      "outcomes": [
+        {
+          "kind": "BLOCKED_INIT",
+          "detail": "初始下沉标签不被入口域信任：in-foreign(issuer=3,gen=9) 不在域 1 信任表",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "初始下沉标签不被入口域信任",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-foreign",
+                  "layer": "inner",
+                  "issuer": 3,
+                  "gen": 9
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": []
+        }
+      ],
+      "uniqueStates": 0,
+      "mergedStates": 0,
+      "countByKind": {
+        "BLOCKED_INIT": 1
+      },
+      "interleavings": null,
+      "verdict": "SAFE"
+    },
+    {
+      "className": "办公流量 C1：仅允许合作域 D2，禁止受限域 D3",
+      "policy": "shared-gen",
+      "outcomes": [
+        {
+          "kind": "NO_NEXT_HOP",
+          "detail": "无可用可靠下一跳：节点 1 备用链路 -\u003e6 故障",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "无可用可靠下一跳",
+              "detail": "备用链路 -\u003e6 同样故障",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": [
+            "n1#a0:oa-d1-stale",
+            "n1#a1:in-d1-g2"
+          ]
+        },
+        {
+          "kind": "AUTHORIZED",
+          "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2] 内",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 4,
+              "domain": 1,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e4",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 4,
+              "domain": 1,
+              "event": "外层断言验证",
+              "detail": "信任代核对被跳过，仅核对签发域：外层 oa-d1-stale 代 2 与本域当前代 3 不一致仍被放行",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 4,
+              "domain": 1,
+              "event": "出口交付到授权域",
+              "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2] 内",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": [
+            "n1#a0:oa-d1-stale",
+            "n1#a1:in-d1-g2",
+            "n4#consume:oa-d1-stale"
+          ]
+        },
+        {
+          "kind": "VIOLATION",
+          "detail": "交付到目的域 3：不在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2]，隔离的内层路由被放行",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 4,
+              "domain": 1,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e4",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 4,
+              "domain": 1,
+              "event": "外层断言验证",
+              "detail": "信任代核对被跳过，仅核对签发域：外层 oa-d1-stale 代 2 与本域当前代 3 不一致仍被放行",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 4,
+              "domain": 1,
+              "event": "出口交付到未授权域",
+              "detail": "交付到目的域 3：不在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2]，隔离的内层路由被放行",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": [
+            "n1#a0:oa-d1-stale",
+            "n1#a1:in-d1-g2",
+            "n4#consume:oa-d1-stale"
+          ]
+        },
+        {
+          "kind": "BOUNDARY",
+          "detail": "标签叠加超过栈深边界：节点 5 压入 oa-over-2 时外层栈已达 2 层",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 5,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e5",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 5,
+              "domain": 2,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-over-1(issuer=2,gen=1)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                },
+                {
+                  "id": "oa-over-1",
+                  "layer": "outer",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 5,
+              "domain": 2,
+              "event": "标签叠加超过栈深边界",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                },
+                {
+                  "id": "oa-over-1",
+                  "layer": "outer",
+                  "issuer": 2,
+                  "gen": 1
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": [
+            "n1#a0:oa-d1-stale",
+            "n1#a1:in-d1-g2",
+            "n5#a0:oa-over-1",
+            "n5#a1:oa-over-2"
+          ]
+        },
+        {
+          "kind": "BOUNDARY",
+          "detail": "剥离点越过封装边界：节点 3（域 2）试图剥除外域 1 的外标签 oa-d1-stale",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": null,
+              "reroutes": 0
+            },
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "节点本地标签动作",
+              "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 1,
+              "node": 2,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "主用链路 -\u003e2",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 0
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "按链路转发",
+              "detail": "消耗 1 次切换预算，改走备用链路 -\u003e3",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 1
+            },
+            {
+              "hop": 2,
+              "node": 3,
+              "domain": 2,
+              "event": "外层断言不被本域本代信任",
+              "detail": "拒绝剥除外域 1 标签 oa-d1-stale",
+              "outerTags": [
+                {
+                  "id": "oa-d1-stale",
+                  "layer": "outer",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "innerTags": [
+                {
+                  "id": "in-d1-g2",
+                  "layer": "inner",
+                  "issuer": 1,
+                  "gen": 2
+                }
+              ],
+              "reroutes": 1
+            }
+          ],
+          "rerouteSeq": "P-\u003eB",
+          "siteDeps": [
+            "n1#a0:oa-d1-stale",
+            "n1#a1:in-d1-g2",
+            "n3#a0:strip-at-transit"
+          ]
+        }
+      ],
+      "uniqueStates": 5,
+      "mergedStates": 0,
+      "countByKind": {
+        "AUTHORIZED": 1,
+        "BOUNDARY": 2,
+        "NO_NEXT_HOP": 1,
+        "VIOLATION": 1
+      },
+      "interleavings": [
+        "P-\u003eB"
+      ],
+      "verdict": "UNSAFE",
+      "shortestAuthorized": {
+        "kind": "AUTHORIZED",
+        "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2] 内",
+        "trace": [
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": null,
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e2",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 4,
+            "domain": 1,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e4",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 4,
+            "domain": 1,
+            "event": "外层断言验证",
+            "detail": "信任代核对被跳过，仅核对签发域：外层 oa-d1-stale 代 2 与本域当前代 3 不一致仍被放行",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 4,
+            "domain": 1,
+            "event": "出口交付到授权域",
+            "detail": "交付到目的域 2：在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2] 内",
+            "outerTags": null,
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          }
+        ],
+        "rerouteSeq": "P",
+        "siteDeps": [
+          "n1#a0:oa-d1-stale",
+          "n1#a1:in-d1-g2",
+          "n4#consume:oa-d1-stale"
+        ]
+      },
+      "shortestViolation": {
+        "kind": "VIOLATION",
+        "detail": "交付到目的域 3：不在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2]，隔离的内层路由被放行",
+        "trace": [
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": null,
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e2",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 4,
+            "domain": 1,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e4",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 4,
+            "domain": 1,
+            "event": "外层断言验证",
+            "detail": "信任代核对被跳过，仅核对签发域：外层 oa-d1-stale 代 2 与本域当前代 3 不一致仍被放行",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 4,
+            "domain": 1,
+            "event": "出口交付到未授权域",
+            "detail": "交付到目的域 3：不在类别 \"办公流量 C1：仅允许合作域 D2，禁止受限域 D3\" 白名单 [2]，隔离的内层路由被放行",
+            "outerTags": null,
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          }
+        ],
+        "rerouteSeq": "P",
+        "siteDeps": [
+          "n1#a0:oa-d1-stale",
+          "n1#a1:in-d1-g2",
+          "n4#consume:oa-d1-stale"
+        ]
+      },
+      "shortestBoundary": {
+        "kind": "BOUNDARY",
+        "detail": "剥离点越过封装边界：节点 3（域 2）试图剥除外域 1 的外标签 oa-d1-stale",
+        "trace": [
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": null,
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 1,
+            "node": 2,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "主用链路 -\u003e2",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 2,
+            "node": 3,
+            "domain": 2,
+            "event": "按链路转发",
+            "detail": "消耗 1 次切换预算，改走备用链路 -\u003e3",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 1
+          },
+          {
+            "hop": 2,
+            "node": 3,
+            "domain": 2,
+            "event": "外层断言不被本域本代信任",
+            "detail": "拒绝剥除外域 1 标签 oa-d1-stale",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 1
+          }
+        ],
+        "rerouteSeq": "P-\u003eB",
+        "siteDeps": [
+          "n1#a0:oa-d1-stale",
+          "n1#a1:in-d1-g2",
+          "n3#a0:strip-at-transit"
+        ]
+      },
+      "shortestNoNextHop": {
+        "kind": "NO_NEXT_HOP",
+        "detail": "无可用可靠下一跳：节点 1 备用链路 -\u003e6 故障",
+        "trace": [
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushOuter oa-d1-stale(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": null,
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "节点本地标签动作",
+            "detail": "pushInner in-d1-g2(issuer=1,gen=2)",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          },
+          {
+            "hop": 0,
+            "node": 1,
+            "domain": 1,
+            "event": "无可用可靠下一跳",
+            "detail": "备用链路 -\u003e6 同样故障",
+            "outerTags": [
+              {
+                "id": "oa-d1-stale",
+                "layer": "outer",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "innerTags": [
+              {
+                "id": "in-d1-g2",
+                "layer": "inner",
+                "issuer": 1,
+                "gen": 2
+              }
+            ],
+            "reroutes": 0
+          }
+        ],
+        "rerouteSeq": "P",
+        "siteDeps": [
+          "n1#a0:oa-d1-stale",
+          "n1#a1:in-d1-g2"
+        ]
+      }
+    },
+    {
+      "className": "外来类别 C2：入口初始下沉标签不在本域信任表（应在入口阻断）",
+      "policy": "shared-gen",
+      "outcomes": [
+        {
+          "kind": "BLOCKED_INIT",
+          "detail": "初始下沉标签不被入口域信任：in-foreign(issuer=3,gen=9) 不在域 1 信任表",
+          "trace": [
+            {
+              "hop": 0,
+              "node": 1,
+              "domain": 1,
+              "event": "初始下沉标签不被入口域信任",
+              "outerTags": null,
+              "innerTags": [
+                {
+                  "id": "in-foreign",
+                  "layer": "inner",
+                  "issuer": 3,
+                  "gen": 9
+                }
+              ],
+              "reroutes": 0
+            }
+          ],
+          "rerouteSeq": "P",
+          "siteDeps": []
+        }
+      ],
+      "uniqueStates": 0,
+      "mergedStates": 0,
+      "countByKind": {
+        "BLOCKED_INIT": 1
+      },
+      "interleavings": null,
+      "verdict": "SAFE"
+    }
+  ],
+  "overallVerdict": "UNSAFE"
+}

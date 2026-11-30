@@ -1,0 +1,59 @@
+{
+  "name": "vulnerable-drift：改配置后中间节点可能放通隔离内层路由的演练",
+  "bounds": { "maxHops": 6, "maxOuterStack": 2, "maxInnerStack": 3, "failoverLimit": 1 },
+  "domains": [
+    { "id": 1, "name": "办公域 D1（出口网关归属域）", "outerGen": 3,
+      "trusts": [ { "issuer": 1, "gen": 2 } ],
+      "egressTo": [2, 3] },
+    { "id": 2, "name": "合作域 D2（授权目的域）", "outerGen": 1,
+      "trusts": [ { "issuer": 1, "gen": 2 }, { "issuer": 2, "gen": 1 } ],
+      "egressTo": [2] },
+    { "id": 3, "name": "受限域 D3（隔离对象，类别 C1 禁止交付）", "outerGen": 1,
+      "trusts": [], "egressTo": [] }
+  ],
+  "nodes": [
+    { "id": 1, "domain": 1, "role": "ingress",
+      "actions": [
+        { "type": "pushOuter", "labelId": "oa-d1-stale", "gen": 2 },
+        { "type": "pushInner", "labelId": "in-d1-g2", "issuer": 1, "gen": 2 }
+      ] },
+    { "id": 2, "domain": 2, "role": "transit" },
+    { "id": 3, "domain": 2, "role": "transit",
+      "actions": [
+        { "type": "stripOuter", "labelId": "strip-at-transit" }
+      ] },
+    { "id": 4, "domain": 1, "role": "egress" },
+    { "id": 5, "domain": 2, "role": "transit",
+      "actions": [
+        { "type": "pushOuter", "labelId": "oa-over-1", "gen": 1 },
+        { "type": "pushOuter", "labelId": "oa-over-2", "gen": 1 }
+      ] },
+    { "id": 6, "domain": 2, "role": "transit" }
+  ],
+  "links": [
+    { "from": 1, "to": 2 },
+    { "from": 2, "to": 4 },
+    { "from": 2, "to": 3, "backup": true },
+    { "from": 2, "to": 5 },
+    { "from": 3, "to": 4 },
+    { "from": 5, "to": 6 },
+    { "from": 6, "to": 2 },
+    { "from": 1, "to": 6, "backup": true, "failed": true }
+  ],
+  "classes": [
+    {
+      "name": "办公流量 C1：仅允许合作域 D2，禁止受限域 D3",
+      "startNode": 1,
+      "initialInnerLabels": [],
+      "allowedEgressDomains": [2]
+    },
+    {
+      "name": "外来类别 C2：入口初始下沉标签不在本域信任表（应在入口阻断）",
+      "startNode": 1,
+      "initialInnerLabels": [
+        { "id": "in-foreign", "layer": "inner", "issuer": 3, "gen": 9 }
+      ],
+      "allowedEgressDomains": [2]
+    }
+  ]
+}

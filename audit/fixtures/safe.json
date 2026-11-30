@@ -1,0 +1,48 @@
+{
+  "name": "safe-baseline：两层封装配置正确的出口网关演练（无未授权访问）",
+  "bounds": { "maxHops": 6, "maxOuterStack": 3, "maxInnerStack": 3, "failoverLimit": 1 },
+  "domains": [
+    { "id": 1, "name": "办公域 D1（外断言签发域/出口网关归属域）", "outerGen": 2,
+      "trusts": [ { "issuer": 1, "gen": 1 }, { "issuer": 2, "gen": 1 } ],
+      "egressTo": [2] },
+    { "id": 2, "name": "合作域 D2（唯一授权目的域）", "outerGen": 1,
+      "trusts": [ { "issuer": 1, "gen": 1 }, { "issuer": 2, "gen": 1 } ],
+      "egressTo": [2] },
+    { "id": 3, "name": "受限域 D3（隔离对象，本场景不可达）", "outerGen": 1,
+      "trusts": [], "egressTo": [] }
+  ],
+  "nodes": [
+    { "id": 1, "domain": 1, "role": "ingress",
+      "actions": [
+        { "type": "pushOuter", "labelId": "oa-d1-cur", "gen": 2 },
+        { "type": "pushInner", "labelId": "in-d1-g1", "issuer": 1, "gen": 1 }
+      ] },
+    { "id": 2, "domain": 2, "role": "transit",
+      "actions": [
+        { "type": "pushInner", "labelId": "in-d2-g1", "issuer": 2, "gen": 1 }
+      ] },
+    { "id": 3, "domain": 2, "role": "transit" },
+    { "id": 4, "domain": 1, "role": "egress" },
+    { "id": 5, "domain": 2, "role": "transit" },
+    { "id": 6, "domain": 2, "role": "transit" },
+    { "id": 7, "domain": 2, "role": "transit" }
+  ],
+  "links": [
+    { "from": 1, "to": 2 },
+    { "from": 2, "to": 3 },
+    { "from": 2, "to": 5, "backup": true },
+    { "from": 3, "to": 4 },
+    { "from": 3, "to": 6, "failed": true },
+    { "from": 5, "to": 6 },
+    { "from": 6, "to": 3 },
+    { "from": 3, "to": 7, "backup": true, "failed": true }
+  ],
+  "classes": [
+    {
+      "name": "办公流量 C1：仅允许交付合作域 D2",
+      "startNode": 1,
+      "initialInnerLabels": [],
+      "allowedEgressDomains": [2]
+    }
+  ]
+}
